@@ -13,23 +13,23 @@ last_updated: "2026-12-06"
 last_verified: null
 prerequisites: ["prob.expectation"]
 relations: [{"target":"ml.mean-squared-error","type":"related_to"},{"target":"ml.log-loss","type":"related_to"}]
-sources: ["isl"]
-verification: {"mathematical":{"status":"pending"},"computational":{"status":"pending"},"source_check":{"status":"pending"},"editorial_review":{"status":"pending"}}
+sources: ["mit-risk"]
+verification: {"mathematical":{"status":"pass","evidence":"AIによる導出・外部資料照合。教師あり学習の平均損失と期待リスクの区別。二乗誤差の計算。 詳細: architecture/phase01-academic-review.md","checked_on":"2026-12-06"},"computational":{"status":"pending"},"source_check":{"status":"pending"},"editorial_review":{"status":"pending"}}
 review_interval_days: 730
 ---
 # 損失関数
 
 ## 30秒で思い出す
 
-予測がどれくらい外れているかを数値化する規則。一般に小さいほど望ましい予測とみなす。
+予測や意思決定の望ましくなさを数値化する規則。一般に小さいほど望ましい予測とみなす。
 
 ## 定義・成立条件・数学的性質
 
-実測値を $y$、予測値を $\hat y$ とし、損失を $\ell(y,\hat y)$ と書く。$n$ 個のデータの平均損失
+実測値を $y$、予測値を $\hat y$ とし、損失を $\ell(y,\hat y)$ と書く。$n>0$ 個のデータの平均損失
 
-$
+$$
 \frac1n\sum_{i=1}^n\ell(y_i,\hat y_i)
-$
+$$
 
 は経験リスク（手元のデータに基づく平均的な損失）の一例である。データが生じる分布全体での平均損失（期待リスク）とは区別する。
 
@@ -50,4 +50,4 @@ $
 
 ## 出典
 
-参照候補: `isl`（出典台帳参照。主張との独立照合は未完了）。
+照合した外部資料: `mit-risk`。出典台帳および学術検証記録を参照。AIによる照合済み、独立レビューは未完了。
