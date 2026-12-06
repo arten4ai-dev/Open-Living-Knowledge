@@ -13,8 +13,8 @@ last_updated: "2026-12-06"
 last_verified: null
 prerequisites: []
 relations: [{"target":"prob.probability-distribution","type":"related_to"}]
-sources: ["blitzstein"]
-verification: {"mathematical":{"status":"pending"},"computational":{"status":"pending"},"source_check":{"status":"pending"},"editorial_review":{"status":"pending"}}
+sources: ["cuny-prob","uw-prob"]
+verification: {"mathematical":{"status":"pass","evidence":"AIによる導出・外部資料照合。Borel可測性と逆像の定義。硬貨の4等確率結果から計算。 詳細: architecture/phase01-academic-review.md","checked_on":"2026-12-06"},"computational":{"status":"pending"},"source_check":{"status":"pending"},"editorial_review":{"status":"pending"}}
 review_interval_days: 730
 ---
 # 確率変数
@@ -48,4 +48,4 @@ review_interval_days: 730
 
 ## 出典
 
-参照候補: `blitzstein`（出典台帳参照。主張との独立照合は未完了）。
+照合した外部資料: `cuny-prob`、`uw-prob`。出典台帳および学術検証記録を参照。AIによる照合済み、独立レビューは未完了。
