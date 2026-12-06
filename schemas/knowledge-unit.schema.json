@@ -1,0 +1,461 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knowledge Unit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "title_en",
+    "aliases",
+    "type",
+    "domains",
+    "knowledge_status",
+    "editorial_status",
+    "created",
+    "last_updated",
+    "last_verified",
+    "prerequisites",
+    "relations",
+    "sources",
+    "verification",
+    "review_interval_days"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title_en": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "type": {
+      "enum": [
+        "concept",
+        "theorem",
+        "method",
+        "algorithm",
+        "model",
+        "metric",
+        "comparison",
+        "guide",
+        "pitfall"
+      ]
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "mathematics",
+          "probability",
+          "statistics",
+          "bayesian",
+          "statistical-models",
+          "causal-inference",
+          "optimization",
+          "information-theory",
+          "machine-learning",
+          "deep-learning",
+          "reinforcement-learning",
+          "evaluation",
+          "computational-statistics"
+        ]
+      }
+    },
+    "knowledge_status": {
+      "enum": [
+        "established",
+        "conditional",
+        "contested",
+        "emerging"
+      ]
+    },
+    "editorial_status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "published"
+      ]
+    },
+    "created": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "last_updated": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "last_verified": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prerequisites": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$"
+      }
+    },
+    "relations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "target",
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$"
+          },
+          "type": {
+            "enum": [
+              "generalizes",
+              "special_case_of",
+              "equivalent_under",
+              "contrasts_with",
+              "applies_to",
+              "related_to"
+            ]
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "if": {
+          "properties": {
+            "type": {
+              "const": "equivalent_under"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "condition"
+          ]
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mathematical",
+        "computational",
+        "source_check",
+        "editorial_review"
+      ],
+      "properties": {
+        "mathematical": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "pass",
+                "fail",
+                "not_applicable"
+              ]
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "checked_on": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "not_applicable"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "evidence",
+                  "checked_on"
+                ]
+              }
+            }
+          ]
+        },
+        "computational": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "pass",
+                "fail",
+                "not_applicable"
+              ]
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "checked_on": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "not_applicable"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "evidence",
+                  "checked_on"
+                ]
+              }
+            }
+          ]
+        },
+        "source_check": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "pass",
+                "fail",
+                "not_applicable"
+              ]
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "checked_on": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "not_applicable"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "evidence",
+                  "checked_on"
+                ]
+              }
+            }
+          ]
+        },
+        "editorial_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "pass",
+                "fail",
+                "not_applicable"
+              ]
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "checked_on": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "not_applicable"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "evidence",
+                  "checked_on"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "review_interval_days": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "editorial_status": {
+            "const": "published"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "created": {
+            "type": "string",
+            "format": "date"
+          },
+          "last_updated": {
+            "type": "string",
+            "format": "date"
+          },
+          "last_verified": {
+            "type": "string",
+            "format": "date"
+          },
+          "sources": {
+            "minItems": 1
+          },
+          "verification": {
+            "properties": {
+              "source_check": {
+                "properties": {
+                  "status": {
+                    "const": "pass"
+                  }
+                }
+              },
+              "editorial_review": {
+                "properties": {
+                  "status": {
+                    "const": "pass"
+                  }
+                }
+              },
+              "mathematical": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "pass",
+                      "not_applicable"
+                    ]
+                  }
+                }
+              },
+              "computational": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "pass",
+                      "not_applicable"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

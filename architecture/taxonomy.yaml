@@ -1,0 +1,15 @@
+version: '1.0'
+domains:
+  mathematics: 数学的基盤
+  probability: 確率論
+  statistics: 統計学
+  bayesian: ベイズ統計学
+  statistical-models: 統計モデル
+  causal-inference: 因果推論
+  optimization: 最適化
+  information-theory: 情報理論
+  machine-learning: 機械学習
+  deep-learning: 深層学習
+  reinforcement-learning: 強化学習
+  evaluation: 評価・検証
+  computational-statistics: 計算統計学

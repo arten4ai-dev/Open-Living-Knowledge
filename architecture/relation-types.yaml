@@ -1,0 +1,9 @@
+version: '1.0'
+relations:
+  generalizes: {direction: directed, inverse: special_case_of}
+  special_case_of: {direction: directed, inverse: generalizes}
+  equivalent_under: {direction: symmetric, condition_required: true}
+  contrasts_with: {direction: symmetric}
+  applies_to: {direction: directed}
+  related_to: {direction: symmetric}
+# prerequisites is a separate list: source requires target.
