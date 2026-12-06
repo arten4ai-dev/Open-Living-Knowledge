@@ -1,0 +1,5 @@
+Sphinx==8.2.3
+myst-parser==4.0.1
+PyYAML==6.0.2
+jsonschema==4.23.0
+pytest==8.3.5

@@ -1,0 +1,21 @@
+name: Knowledge quality
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python scripts/build_knowledge.py --preview
+      - run: python scripts/search_index.py --preview
+      - run: sphinx-build -W --keep-going -b html site site/_build/preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-preview
+          path: site/_build/preview

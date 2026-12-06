@@ -1,2 +1,89 @@
 version: '1.0'
-sources: []
+sources:
+  - id: blitzstein
+    authors: [Joseph K. Blitzstein, Jessica Hwang]
+    title: Introduction to Probability
+    edition: '2'
+    year: 2019
+    url: https://stat110.hsites.harvard.edu/
+    scope: Random variables, distributions, expectation
+    verification: pending
+  - id: wasserman
+    authors: [Larry Wasserman]
+    title: All of Statistics
+    year: 2004
+    url: https://doi.org/10.1007/978-0-387-21736-9
+    scope: Likelihood and estimation
+    verification: pending
+  - id: isl
+    authors: [Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani, Jonathan Taylor]
+    title: An Introduction to Statistical Learning with Applications in Python
+    year: 2023
+    url: https://www.statlearning.com/
+    scope: Statistical learning, regression and classification; exact log-loss references to be checked
+    verification: pending
+
+  - id: cuny-prob
+    authors: ["CUNY College of Staten Island"]
+    title: "MTH410 Lecture 1: Probability and Expectation"
+    year: "2020"
+    url: https://www.math.csi.cuny.edu/~mvj/MTH410-S20/lectures/Lecture1.html
+    scope: "Probability; Densities and Radon-Nikodym; Expectation"
+    verification: excerpt_checked
+    checked_on: '2026-12-06'
+  - id: uw-prob
+    authors: ["University of Washington"]
+    title: "CSE547 Proofs Probability"
+    year: "2024"
+    url: https://courses.cs.washington.edu/courses/cse547/24sp/handouts/CSE547_Proofs_Probability.html
+    scope: "Random variables; Expectation and Variance; Known Probability Distributions"
+    verification: excerpt_checked
+    checked_on: '2026-12-06'
+  - id: nist-cauchy
+    authors: ["NIST/SEMATECH"]
+    title: "e-Handbook of Statistical Methods: Cauchy Distribution"
+    year: "n.d."
+    url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda3663.htm
+    scope: "1.3.6.6.3; PDF and Common Statistics"
+    verification: excerpt_checked
+    checked_on: '2026-12-06'
+  - id: berkeley-mle
+    authors: ["University of California Berkeley"]
+    title: "STAT135 Maximum Likelihood Estimation"
+    year: "2026"
+    url: https://stat135.berkeley.edu/spring-2026/lectures/lecture-10.html
+    scope: "Likelihood and Bernoulli example"
+    verification: excerpt_checked
+    checked_on: '2026-12-06'
+  - id: mit-risk
+    authors: ["MIT"]
+    title: "6.790 Machine Learning: Classification Fundamentals"
+    year: "n.d."
+    url: https://gradml.mit.edu/supervised/classification_fundamentals/
+    scope: "Risk and empirical risk"
+    verification: excerpt_checked
+    checked_on: '2026-12-06'
+  - id: wisconsin-mse
+    authors: ["University of Wisconsin–Madison"]
+    title: "STAT340 Lecture 12: cross validation and model selection"
+    year: "2022"
+    url: https://pages.stat.wisc.edu/~kdlevin/teaching/Fall2022/STAT340/lecs/L12_CV.html
+    scope: "Aside: the bias-variance decomposition"
+    verification: excerpt_checked
+    checked_on: '2026-12-06'
+  - id: stanford-normal
+    authors: ["Stanford University"]
+    title: "STATS203 The Linear Regression Model"
+    year: "n.d."
+    url: https://web.stanford.edu/class/stats203/lectures/lecture3/
+    scope: "Linear Regression Model; Estimating Coefficients"
+    verification: excerpt_checked
+    checked_on: '2026-12-06'
+  - id: sklearn-metrics
+    authors: ["scikit-learn contributors"]
+    title: "Metrics and scoring: quantifying the quality of predictions (1.7)"
+    year: "n.d."
+    url: https://scikit-learn.org/1.7/modules/model_evaluation.html
+    scope: "3.4.4.12 Log loss; 3.4.6.3 Mean squared error"
+    verification: excerpt_checked
+    checked_on: '2026-12-06'
