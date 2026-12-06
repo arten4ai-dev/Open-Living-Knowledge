@@ -1,2 +1,24 @@
 version: '1.0'
-sources: []
+sources:
+  - id: blitzstein
+    authors: [Joseph K. Blitzstein, Jessica Hwang]
+    title: Introduction to Probability
+    edition: '2'
+    year: 2019
+    url: https://stat110.hsites.harvard.edu/
+    scope: Random variables, distributions, expectation
+    verification: pending
+  - id: wasserman
+    authors: [Larry Wasserman]
+    title: All of Statistics
+    year: 2004
+    url: https://doi.org/10.1007/978-0-387-21736-9
+    scope: Likelihood and estimation
+    verification: pending
+  - id: isl
+    authors: [Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani, Jonathan Taylor]
+    title: An Introduction to Statistical Learning with Applications in Python
+    year: 2023
+    url: https://www.statlearning.com/
+    scope: Statistical learning, regression and classification; exact log-loss references to be checked
+    verification: pending
