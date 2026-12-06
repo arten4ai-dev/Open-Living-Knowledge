@@ -1,0 +1,10 @@
+project = 'Open Living Knowledge'
+author = 'Open Living Knowledge contributors'
+language = 'ja'
+extensions = ['myst_parser', 'sphinx.ext.mathjax']
+myst_enable_extensions = ['dollarmath']
+html_theme = 'alabaster'
+html_static_path = ['_static']
+html_js_files = ['ku-search.js']
+html_css_files = ['knowledge.css']
+exclude_patterns = ['_build']
