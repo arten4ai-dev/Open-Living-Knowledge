@@ -14,3 +14,7 @@ python -m http.server 8000 --directory site/_build/preview
 ```
 
 CI preview artifact is intended for inspection. Browser tests for Japanese partial search, math rendering and mobile layout remain required. External link and claim verification remain manual. Direct dependency pins are provisional; transitive lock not yet created. Phase 01 is not complete until verification, user review and approved deployment succeed.
+
+## Maintainer feedback: beginner accessibility
+
+All eight drafts revised to introduce technical terms in plain Japanese and expose concrete substitutions in worked examples. Editorial policy and four templates updated. Human review of revised text and independent claim verification remain pending.
